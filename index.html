@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="--is-loading" data-page="home" data-gl-mode="arc" data-gl-details-layout="vertical">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galih Taufik Akbar — International Relations &amp; AI</title>
+    <meta
+      name="description"
+      content="Portfolio of Galih Taufik Akbar — International Relations graduate from Universitas Muhammadiyah Yogyakarta building Agentic AI systems, geopolitical intelligence tools, and multi-agent diplomatic simulations."
+    />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Editorial Serif (Instrument Serif) + Geometric Sans (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Critical inline styles to prevent FOUC before JS/CSS module loads -->
+    <style>
+      html, body { margin: 0; padding: 0; background: #ffffff; }
+      html.--is-loading .g-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: #ffffff;
+        display: grid;
+        place-items: center;
+      }
+      html.--is-loading .g-loading__line { opacity: 0; }
+      .g-lightbox, .g-contact-popover, .g-mouse { visibility: hidden; opacity: 0; }
+      .sr-only-svg { position: fixed; width: 0; height: 0; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <!-- Optical Liquid Glass SVG Distortion Filter -->
+    <svg class="sr-only-svg" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="glass-distortion" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.014 0.014"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feGaussianBlur in="noise" stdDeviation="1.5" result="softNoise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="softNoise"
+            scale="10"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Full-Viewport Fixed Three.js WebGL Canvas -->
+    <div class="g-canvas" aria-hidden="true">
+      <canvas id="webgl-canvas"></canvas>
+    </div>
+
+    <!-- Editorial Split-Reveal Preloader -->
+    <div class="g-loading" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div class="g-loading__panel g-loading__panel--top" id="preloader-top" aria-hidden="true"></div>
+      <div class="g-loading__panel g-loading__panel--bottom" id="preloader-bottom" aria-hidden="true"></div>
+      <span class="g-loading__cutline" id="preloader-cutline" aria-hidden="true"></span>
+      <div class="g-loading__stage" id="preloader-stage">
+        <p class="g-loading__name" id="preloader-name" aria-label="Galih Taufik Akbar">
+          <span class="g-loading__line-mask"><span class="g-loading__line">GALIH</span></span>
+          <span class="g-loading__line-mask"><span class="g-loading__line">TAUFIK</span></span>
+          <span class="g-loading__line-mask"><span class="g-loading__line">AKBAR</span></span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Viewport Container (managed by Lenis) -->
+    <div class="l-wrapper" id="scroll-wrapper">
+      <main class="l-main" id="app-main"></main>
+    </div>
+
+    <!-- Custom Minimal Right-Edge Scrollbar -->
+    <div class="lenis-scrollbar" id="custom-scrollbar" aria-hidden="true">
+      <div class="lenis-scrollbar__thumb" id="custom-scrollbar-thumb"></div>
+    </div>
+
+    <!-- Fullscreen Project Lightbox Overlay -->
+    <div class="g-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project visual preview">
+      <div class="g-lightbox__backdrop" id="lightbox-backdrop"></div>
+      <div class="g-lightbox__stage">
+        <figure class="g-lightbox__figure">
+          <img class="g-lightbox__img" id="lightbox-img" src="" alt="" />
+          <video class="g-lightbox__video" id="lightbox-video" controls playsinline preload="metadata"></video>
+          <figcaption class="g-lightbox__caption" id="lightbox-caption"></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Floating Liquid Glass Contact Popover -->
+    <aside
+      class="g-contact-popover"
+      id="contact-popover"
+      aria-hidden="true"
+      aria-label="Contact links"
+    ></aside>
+
+    <!-- Persistent Context-Aware Liquid Glass Floating Dock -->
+    <nav class="g-float-nav" id="float-nav" aria-label="Primary portfolio navigation"></nav>
+
+    <!-- Custom Liquid Glass Floating Cursor Pill -->
+    <div class="g-mouse" id="custom-cursor" aria-hidden="true">
+      <span class="g-mouse__label" id="custom-cursor-label">VIEW</span>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

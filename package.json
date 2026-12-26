@@ -1,0 +1,20 @@
+{
+  "name": "portfolio_smooth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D Editorial Crystal & Liquid Glass Portfolio — Galih Taufik Akbar (International Relations & AI)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.20",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
