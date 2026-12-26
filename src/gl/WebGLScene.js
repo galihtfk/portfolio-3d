@@ -609,28 +609,38 @@ export class WebGLScene {
       if (this.page !== 'home') return;
       // Ignore clicks/taps on UI buttons/nav/popover
       if (e.target.closest('button, a, nav, aside, header')) return;
-
-      // Raycast directly at the click/tap position (essential for touch devices with no hover)
-      const nx = (e.clientX / this.width) * 2 - 1;
-      const ny = -(e.clientY / this.height) * 2 + 1;
-      this.pointerNDC.set(nx, ny);
-      this.raycaster.setFromCamera(this.pointerNDC, this.camera);
-      const meshes = this.homePanels.map((p) => p.mainMesh);
-      const hits = this.raycaster.intersectObjects(meshes, false);
-      const hitIndex = hits.length > 0 ? hits[0].object.userData.sectionIndex : this.hoveredPanelIndex;
-      if (hitIndex === -1) return;
-
-      if (hitIndex === this.activeIndex) {
-        const sec = HOME_SECTIONS[this.activeIndex];
-        this.callbacks.onOpenSection?.(sec.id);
-      } else {
-        this.setTargetSlide(hitIndex);
-      }
+      // Skip duplicate synthetic click fired right after a handled pointerup tap
+      if (this._lastTapTime && performance.now() - this._lastTapTime < 450) return;
+      this.handleTapAt(e.clientX, e.clientY);
     };
 
     window.addEventListener('resize', this._onResize);
     window.addEventListener('pointermove', this._onPointerMove, { passive: true });
     window.addEventListener('click', this._onPointerClick);
+  }
+
+  /**
+   * Reliable tap/click raycaster used by both iOS Safari pointerup and desktop click.
+   */
+  handleTapAt(clientX, clientY) {
+    if (this.page !== 'home') return;
+    this._lastTapTime = performance.now();
+
+    const nx = (clientX / this.width) * 2 - 1;
+    const ny = -(clientY / this.height) * 2 + 1;
+    this.pointerNDC.set(nx, ny);
+    this.raycaster.setFromCamera(this.pointerNDC, this.camera);
+    const meshes = this.homePanels.map((p) => p.mainMesh);
+    const hits = this.raycaster.intersectObjects(meshes, false);
+    const hitIndex = hits.length > 0 ? hits[0].object.userData.sectionIndex : -1;
+    if (hitIndex === -1) return;
+
+    if (hitIndex === this.activeIndex) {
+      const sec = HOME_SECTIONS[this.activeIndex];
+      this.callbacks.onOpenSection?.(sec.id);
+    } else {
+      this.setTargetSlide(hitIndex);
+    }
   }
 
   updateHomePanels(elapsed) {

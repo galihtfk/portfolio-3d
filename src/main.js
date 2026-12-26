@@ -615,12 +615,13 @@ class PortfolioApp {
       { passive: false }
     );
 
-    // Home pointer/touch drag rotation
+    // Home pointer/touch drag rotation + reliable tap detection for iOS Safari
     window.addEventListener('pointerdown', (e) => {
       if (this.currentPage !== 'home' || this.lightboxOpen) return;
       if (e.target.closest('button, a, nav, aside, header')) return;
       this.isDraggingHome = true;
       this.dragStartX = e.clientX;
+      this.dragMovedDist = 0;
     });
 
     window.addEventListener(
@@ -628,6 +629,7 @@ class PortfolioApp {
       (e) => {
         if (!this.isDraggingHome || this.currentPage !== 'home') return;
         const dx = this.dragStartX - e.clientX;
+        this.dragMovedDist += Math.abs(dx);
         if (Math.abs(dx) > 4) {
           this.dragStartX = e.clientX;
           this.gl.nudgeSlide(dx * 0.0042);
@@ -636,10 +638,15 @@ class PortfolioApp {
       { passive: true }
     );
 
-    window.addEventListener('pointerup', () => {
+    window.addEventListener('pointerup', (e) => {
       if (!this.isDraggingHome) return;
       this.isDraggingHome = false;
-      this.gl.snapSlide();
+      if (this.dragMovedDist < 12) {
+        // Clean tap (especially critical for iOS Safari which skips click on non-interactive WebGL elements)
+        this.gl.handleTapAt(e.clientX, e.clientY);
+      } else {
+        this.gl.snapSlide();
+      }
     });
 
     // Keyboard navigation
