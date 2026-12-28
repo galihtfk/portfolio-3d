@@ -114,6 +114,7 @@ export const PROJECTS = [
     category: 'Autonomous Infrastructure · Daily Ops',
     year: '2026',
     image: '/images/project-hermes.jpg',
+    video: '/videos/hermes-demo.mp4',
     colors: ['#F0F3F6', '#D1D9E0', '#9AA7B5', '#5C6976'],
     summary:
       'A personal always-on agentic stack orchestrated via Hermes Agent running on a dedicated VPS alongside Muse and Antigravity—delivering continuous daily intelligence across International Relations, global equity markets, and digital assets.',

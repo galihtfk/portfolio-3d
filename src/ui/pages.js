@@ -8,7 +8,6 @@ import {
   CONTACT_LINKS,
 } from '../data/portfolio.js';
 import { ICONS } from './icons.js';
-import { renderHermesLiveDemo } from './hermesShowcase.js';
 
 function renderAtmosphericFooter() {
   return `
@@ -59,20 +58,7 @@ export function renderProjectsPage(layout = 'vertical') {
     (project, idx) => `
       <article class="project-card" data-project-index="${idx}">
         ${
-          project.id === 'personal-intelligence-ecosystem'
-            ? `
-        <div
-          class="project-card__media project-card__media--hermes"
-          aria-label="Live animated demo of ${project.title}"
-        >
-          ${renderHermesLiveDemo()}
-          <span class="project-card__demo-badge" aria-hidden="true">
-            <span class="project-card__demo-dot"></span>
-            Live Demo
-          </span>
-          <div class="project-card__glass-rim" aria-hidden="true"></div>
-        </div>`
-            : project.video
+          project.video
             ? `
         <div
           class="project-card__media project-card__media--video"
@@ -166,13 +152,9 @@ export function renderProjectsPage(layout = 'vertical') {
         tabindex="0"
         aria-label="Inspect ${project.title}"
       >
-        <div class="slit-item__frame ${
-          project.id === 'personal-intelligence-ecosystem' ? 'slit-item__frame--hermes' : ''
-        }">
+        <div class="slit-item__frame">
           ${
-            project.id === 'personal-intelligence-ecosystem'
-              ? renderHermesLiveDemo()
-              : project.video
+            project.video
               ? `<video src="${project.video}" poster="${project.image}" autoplay muted loop playsinline preload="metadata"></video>`
               : `<img src="${project.thumbImage || project.image}" alt="${project.title}" />`
           }
