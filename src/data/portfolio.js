@@ -12,7 +12,7 @@ export const PROFILE = {
   location: 'ID',
   timezone: 'Asia/Jakarta',
   timezoneLabel: 'UTC+7',
-  year: '2026',
+  year: '2027',
   portrait: '/images/galih-portrait.png',
   footerImage: '/images/jakarta-footer.jpg',
   email: 'galihtfkakbr22@gmail.com',
